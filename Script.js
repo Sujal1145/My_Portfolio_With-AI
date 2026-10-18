@@ -326,6 +326,75 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // -------------------------------------- Contact form / Supabase -------------------------------
+    // Replace these two values with the URL and anon/publishable key from Supabase:
+    // Project Settings > API. Never put a service-role key in browser code.
+    const SUPABASE_URL = 'https://ibarycpxezpklevyhdao.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImliYXJ5Y3B4ZXpwa2xldnloZGFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMTQ0OTYsImV4cCI6MjEwNzg5MDQ5Nn0.7SAb51BdPKXprx1EemwpE8wmg4c2r0Jfbxkghv5GiH0';
+    let supabaseClient;
+
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (!contactForm || !formStatus) {
+        return;
+    }
+
+    contactForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const formData = new FormData(contactForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+
+        formStatus.className = 'form-status';
+        formStatus.textContent = 'Sending...';
+        submitButton.disabled = true;
+
+        if (SUPABASE_URL.includes('YOUR_PROJECT_ID') || SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+            formStatus.classList.add('error');
+            formStatus.textContent = 'Please configure the Supabase URL and anon key in Script.js.';
+            submitButton.disabled = false;
+            return;
+        }
+
+        try {
+            if (!supabaseClient) {
+                if (!window.supabase) {
+                    throw new Error('Supabase client library is unavailable.');
+                }
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+
+            const { error } = await supabaseClient
+                    .from('contact_messages')
+                    .insert({
+                        name,
+                        email,
+                        message,
+                        user_agent: navigator.userAgent,
+                        source_page: window.location.href,
+                        referrer: document.referrer || null
+                    });
+
+            if (error) {
+                throw error;
+            }
+
+            contactForm.reset();
+            formStatus.classList.add('success');
+            formStatus.textContent = 'Thanks! Your message has been sent.';
+        } catch (error) {
+            console.error('Contact form submission failed:', error);
+            formStatus.classList.add('error');
+            formStatus.textContent = 'Unable to send your message right now. Please try again.';
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
     // Ensure external links (GitHub, LinkedIn, etc.) open normally
     allLinks.forEach(link => {
         link.addEventListener("click", function (event) {
@@ -529,7 +598,5 @@ document.querySelectorAll('.Dark-mode').forEach(item => {
         }, 700); // Delay for 2000 milliseconds (2 seconds)
     });
 });
-
-
 
 
