@@ -75,7 +75,7 @@ document.querySelectorAll('.skill-item').forEach(item => {
         cursor.style.transition = 'width 0.2s, height 0.2s, transform 0.5s';
         cursor.style.width = '80px';
         cursor.style.height = '80px';
-        cursor.style.transform = `translate(${rect.left + rect.width / 2 - 90}px, ${rect.top + rect.height / 2 - 40}px)`;
+        cursor.style.transform = `translate(${rect.left + rect.width / 2 - 80}px, ${rect.top + rect.height / 2 - 40}px)`;
         document.removeEventListener('mousemove', moveCursor);
     });
 
@@ -447,6 +447,19 @@ document.addEventListener("DOMContentLoaded", function () {
         observer.observe(item); // Observe each skill item
     });
 });
+
+
+// Skills Category Switching
+function showSkillCategory(category, button) {
+
+    document.querySelectorAll('.skill-content').forEach(content => {
+        content.classList.remove('active');
+    });
+
+    document.getElementById(category).classList.add('active');
+
+}
+
 
 // -------------------------------------- Image Slide Left n Right -----------------------------------------------
 let slides = document.querySelectorAll('.slide');
