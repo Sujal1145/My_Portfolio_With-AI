@@ -24,6 +24,13 @@ body h1, h2{
     font-weight: 400;
     font-style: normal;
 }
+
+/* Keep content visible when the optional AOS library cannot load. */
+body.aos-fallback [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
 /* ------------------------------------- NavBar ------------------------------------ */
 
 /* Scroll Logo */
@@ -284,6 +291,21 @@ body h1, h2{
     60% {
         transform: translateY(-15px);
     }
+}
+
+/* --------------------------------- Hero Slides --------------------------------- */
+
+.slides-container {
+    position: relative;
+}
+
+.slide {
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active {
+    display: block;
 }
 
 
