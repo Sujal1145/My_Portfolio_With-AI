@@ -732,9 +732,11 @@
                 </div>
                 <div class="py-4 w-full h-full md:w-3/4 bg-white">
                     <div id="project1" class="project-details">
-                        <img alt="Project 1: A modern office building with glass windows and a sleek design"
-                            class="w-full h-48 object-cover mb-4 images" height="400" src="images/HomeCoachBG.jpg"
-                            width="600" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/HomeCoachBG.jpg|images/home co (1).png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             HomeCoach Website
                         </h2>
@@ -752,8 +754,11 @@
                         </a> -->
                     </div>
                     <div id="project2" class="project-details hidden">
-                        <img alt="Project 2: A classic residential house with a large garden and traditional architecture"
-                            class="w-full h-48 object-cover mb-4 images" height="400" src="images/codesoft.png" width="600" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/codesoft.png|images/image-removebg-preview.png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             Projects at CodSoft Internship
                         </h2>
@@ -770,8 +775,11 @@
                         </a> -->
                     </div>
                     <div id="project3" class="project-details hidden">
-                        <img alt="Project 3: A modern shopping mall with multiple floors and a contemporary design"
-                            class="w-full h-48 object-cover mb-4 images" src="images/CAFirmLogo.png" width="10%" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/CAFirmLogo.png|images/CaLogo.png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             TGHCA.in - Professional Responsive Website
                         </h2>
@@ -788,9 +796,11 @@
                         </a> -->
                     </div>
                     <div id="project4" class="project-details hidden">
-                        <img alt="Project 4: A classic library building with a grand entrance and traditional design"
-                            class="w-full h-48 object-cover mb-4 images" height="400" src="images/Lendingkart-.png"
-                            width="600" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/Lendingkart-.png|images/lenkingKart.png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             LendingKart Software
                         </h2>
@@ -806,9 +816,11 @@
                         </a> -->
                     </div>
                     <div id="project5" class="project-details hidden">
-                        <img alt="Project 5: A modern tech park with innovative architecture and green spaces"
-                            class="w-full h-48 object-cover mb-4 images" height="400" src="images/Bank_-Reconciliation.png"
-                            width="600" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/Bank_-Reconciliation.png|images/Reconsilation.png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             Reconsilation Software
                         </h2>
@@ -824,8 +836,11 @@
                         </a> -->
                     </div>
                     <div id="project6" class="project-details hidden">
-                        <img alt="Project 6: A classic museum with historical exhibits and traditional design"
-                            class="w-full h-48 object-cover mb-4 images" height="400" src="images/TCS.jpg" width="600" />
+                        <div class="project-gallery mb-4"
+                            data-gallery="images/TCS.jpg|images/TCSlogo.png">
+                            <div class="project-gallery-track"></div>
+                            <span class="gallery-counter" aria-live="polite"></span>
+                        </div>
                         <h2 class="text-xl font-semibold mb-2">
                             Automated TCS Report Generator
                         </h2>
@@ -845,6 +860,14 @@
             </div>
         </div>
     </section>
+
+    <div class="image-modal" id="image-modal" role="dialog" aria-modal="true"
+        aria-label="Expanded project image" aria-hidden="true">
+        <button class="image-modal-close" type="button" aria-label="Close image viewer">&times;</button>
+        <button class="gallery-control modal-prev" type="button" aria-label="Previous project image">&#10094;</button>
+        <img id="image-modal-content" alt="Expanded project image" />
+        <button class="gallery-control modal-next" type="button" aria-label="Next project image">&#10095;</button>
+    </div>
 
     <!-- Contact Section -->
     <section class="mx-auto" id="contact">

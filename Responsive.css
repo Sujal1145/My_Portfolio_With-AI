@@ -400,6 +400,10 @@
         object-fit: cover;
     }
 
+    #projects .project-gallery {
+        height: 12rem;
+    }
+
     #projects ul {
         display: flex;
         overflow-x: auto;

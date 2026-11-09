@@ -240,6 +240,132 @@ function showProject(projectId) {
     document.getElementById(projectId).classList.remove('hidden');
 }
 
+// -----------------------------Project galleries---------------------
+document.querySelectorAll('.project-gallery').forEach(gallery => {
+    const images = gallery.dataset.gallery.split('|');
+    const track = gallery.querySelector('.project-gallery-track');
+    const counter = gallery.querySelector('.gallery-counter');
+    let isDragging = false;
+    let hasDragged = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let suppressClick = false;
+    images.forEach((imagePath, index) => {
+        const image = document.createElement('img');
+        image.src = imagePath;
+        image.alt = `Project image ${index + 1}`;
+        image.draggable = false;
+        track.appendChild(image);
+        image.addEventListener('dragstart', event => {
+            event.preventDefault();
+        });
+        image.addEventListener('click', () => {
+            if (suppressClick) {
+                suppressClick = false;
+                return;
+            }
+            openImageModal(images, index);
+        });
+    });
+
+    counter.textContent = `${images.length} images`;
+
+    track.addEventListener('pointerdown', event => {
+        isDragging = true;
+        hasDragged = false;
+        startX = event.clientX;
+        startScrollLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(event.pointerId);
+    });
+
+    track.addEventListener('pointermove', event => {
+        if (!isDragging) {
+            return;
+        }
+
+        event.preventDefault();
+        const distance = event.clientX - startX;
+        if (Math.abs(distance) > 5) {
+            hasDragged = true;
+            suppressClick = true;
+        }
+        track.scrollLeft = startScrollLeft - distance;
+    });
+
+    track.addEventListener('click', event => {
+        if (hasDragged) {
+            event.preventDefault();
+            event.stopPropagation();
+            hasDragged = false;
+        }
+    }, true);
+
+    const stopDragging = event => {
+        if (!isDragging) {
+            return;
+        }
+
+        isDragging = false;
+        track.classList.remove('is-dragging');
+        if (track.hasPointerCapture(event.pointerId)) {
+            track.releasePointerCapture(event.pointerId);
+        }
+        if (!hasDragged) {
+            suppressClick = false;
+        } else {
+            setTimeout(() => {
+                suppressClick = false;
+            }, 300);
+        }
+    };
+
+    track.addEventListener('pointerup', stopDragging);
+    track.addEventListener('pointercancel', stopDragging);
+    track.addEventListener('lostpointercapture', () => {
+        isDragging = false;
+        track.classList.remove('is-dragging');
+    });
+});
+
+const imageModal = document.getElementById('image-modal');
+const imageModalContent = document.getElementById('image-modal-content');
+let modalImages = [];
+let modalIndex = 0;
+
+function openImageModal(images, index) {
+    modalImages = images;
+    modalIndex = index;
+    imageModalContent.src = modalImages[modalIndex];
+    imageModal.classList.add('is-open');
+    imageModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeImageModal() {
+    imageModal.classList.remove('is-open');
+    imageModal.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelector('.image-modal-close').addEventListener('click', closeImageModal);
+document.querySelector('.modal-prev').addEventListener('click', () => {
+    modalIndex = (modalIndex - 1 + modalImages.length) % modalImages.length;
+    imageModalContent.src = modalImages[modalIndex];
+});
+document.querySelector('.modal-next').addEventListener('click', () => {
+    modalIndex = (modalIndex + 1) % modalImages.length;
+    imageModalContent.src = modalImages[modalIndex];
+});
+imageModal.addEventListener('click', event => {
+    if (event.target === imageModal) {
+        closeImageModal();
+    }
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closeImageModal();
+    }
+});
+
 // ----------------------------- Section Slide ------------------------
 
 document.querySelectorAll('.nav-rightSide').forEach(anchor => {

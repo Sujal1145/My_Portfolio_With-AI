@@ -308,6 +308,127 @@ body.aos-fallback [data-aos] {
     display: block;
 }
 
+/* ----------------------------- Project Gallery ----------------------------- */
+
+.project-gallery {
+    position: relative;
+    width: 100%;
+    height: 12rem;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.project-gallery-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.project-gallery-track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.project-gallery-track img {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.gallery-control {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.gallery-control:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+.gallery-counter {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 12px;
+}
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.image-modal.is-open {
+    display: flex;
+}
+
+.image-modal img {
+    max-width: min(90vw, 1100px);
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.modal-prev {
+    left: 24px;
+}
+
+.modal-next {
+    right: 24px;
+}
+
 
 /* ---------------- Skills Section ---------------- */
 
