@@ -307,6 +307,45 @@
 /* ------------------skill section----------------- */
 
 @media (max-width: 768px) {
+    #skills .skill-categories {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    #skills .skill-category {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    #skills .skill-category-label {
+        display: none;
+    }
+
+    #skills .skill-category-icon {
+        display: block;
+    }
+
+    #skills .skill-category.active {
+        box-shadow: none;
+    }
+
+    #skills .skill-category.active::after {
+        left: 8px;
+        right: 8px;
+        bottom: 5px;
+        height: 2px;
+    }
+
+    #skills .skill-mobile-current {
+        display: block;
+        margin: 8px 0 0;
+        color: #4b5563;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+    }
+
     .skill-item {
         flex-direction: column;
         align-items: center;
@@ -317,6 +356,11 @@
     .skill-logo {
         margin-bottom: 10px;
         transform: translateX(0);
+    }
+
+    img.skill-logo.vscode-logo {
+        width: 35px;
+        height: 35px;
     }
 
     .skill-details {
@@ -406,6 +450,7 @@
 
     #projects ul {
         display: flex;
+        max-height: none;
         overflow-x: auto;
         white-space: nowrap;
         gap: 10px;

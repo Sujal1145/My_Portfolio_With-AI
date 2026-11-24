@@ -174,7 +174,7 @@ document.querySelectorAll('.images').forEach(item => {
 });
 
 // Right-NAV
-document.querySelectorAll('.Right-NAV').forEach(item => {
+document.querySelectorAll('.Right-NAV.nav-rightSide').forEach(item => {
     item.addEventListener('mouseenter', function () {
         const cursor = document.getElementById('custom-cursor');
         const rect = item.getBoundingClientRect();
@@ -183,6 +183,29 @@ document.querySelectorAll('.Right-NAV').forEach(item => {
         cursor.style.height = '50px';
         cursor.style.borderRadius = '0%';
         cursor.style.transform = `translate(${rect.left + rect.width / 2 - 80}px, ${rect.top + rect.height / 2 - 22}px)`;
+        document.removeEventListener('mousemove', moveCursor);
+    });
+    item.addEventListener('mouseleave', function () {
+        const cursor = document.getElementById('custom-cursor');
+        cursor.style.transition = 'width 0.2s, height 0.2s, transform 0s';
+        cursor.style.width = '30px';
+        cursor.style.height = '30px';
+        cursor.style.borderRadius = '100%';
+        document.addEventListener('mousemove', moveCursor);
+    });
+});
+
+// Project link buttons
+document.querySelectorAll('.project-links a').forEach(item => {
+    item.addEventListener('mouseenter', function () {
+        const cursor = document.getElementById('custom-cursor');
+        const rect = item.getBoundingClientRect();
+        const computedStyle = window.getComputedStyle(item);
+        cursor.style.transition = 'width 0.2s, height 0.2s, transform 0.2s';
+        cursor.style.width = `${rect.width}px`;
+        cursor.style.height = `${rect.height}px`;
+        cursor.style.borderRadius = computedStyle.borderRadius;
+        cursor.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
         document.removeEventListener('mousemove', moveCursor);
     });
     item.addEventListener('mouseleave', function () {
@@ -238,41 +261,129 @@ function showProject(projectId) {
 
     // Show the selected project details
     document.getElementById(projectId).classList.remove('hidden');
+    syncProjectSelectorHeight();
 }
+
+function syncProjectSelectorHeight() {
+    const selectorList = document.getElementById('project-selector-list');
+    const projectContent = document.getElementById('project-content');
+
+    if (!selectorList || !projectContent) {
+        return;
+    }
+
+    if (window.matchMedia('(max-width: 1024px)').matches) {
+        selectorList.style.maxHeight = '';
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        selectorList.style.maxHeight = `${Math.ceil(projectContent.getBoundingClientRect().height)}px`;
+    });
+}
+
+window.addEventListener('resize', syncProjectSelectorHeight);
+
+if ('ResizeObserver' in window) {
+    const projectContent = document.getElementById('project-content');
+    if (projectContent) {
+        new ResizeObserver(syncProjectSelectorHeight).observe(projectContent);
+    }
+}
+
+const projectSelectorList = document.getElementById('project-selector-list');
+if (projectSelectorList) {
+    projectSelectorList.addEventListener('wheel', event => {
+        if (window.matchMedia('(max-width: 1024px)').matches) {
+            return;
+        }
+
+        const isScrollable = projectSelectorList.scrollHeight > projectSelectorList.clientHeight;
+        if (!isScrollable) {
+            return;
+        }
+
+        const isScrollingUp = event.deltaY < 0;
+        const isScrollingDown = event.deltaY > 0;
+        const isAtTop = projectSelectorList.scrollTop <= 0;
+        const isAtBottom =
+            projectSelectorList.scrollTop + projectSelectorList.clientHeight >=
+            projectSelectorList.scrollHeight - 1;
+
+        if ((isScrollingUp && isAtTop) || (isScrollingDown && isAtBottom)) {
+            event.preventDefault();
+        }
+    }, { passive: false });
+}
+
+syncProjectSelectorHeight();
 
 // -----------------------------Project galleries---------------------
 document.querySelectorAll('.project-gallery').forEach(gallery => {
-    const images = gallery.dataset.gallery.split('|');
+    const mediaItems = gallery.dataset.gallery.split('|');
     const track = gallery.querySelector('.project-gallery-track');
     const counter = gallery.querySelector('.gallery-counter');
     let isDragging = false;
     let hasDragged = false;
     let startX = 0;
     let startScrollLeft = 0;
-    let suppressClick = false;
-    images.forEach((imagePath, index) => {
-        const image = document.createElement('img');
-        image.src = imagePath;
-        image.alt = `Project image ${index + 1}`;
-        image.draggable = false;
-        track.appendChild(image);
-        image.addEventListener('dragstart', event => {
-            event.preventDefault();
-        });
-        image.addEventListener('click', () => {
-            if (suppressClick) {
-                suppressClick = false;
-                return;
-            }
-            openImageModal(images, index);
-        });
+    let pressedMedia = null;
+    mediaItems.forEach((mediaPath, index) => {
+        const isVideo = /\.(mp4|webm|ogg)$/i.test(mediaPath);
+
+        if (isVideo) {
+            const videoCard = document.createElement('div');
+            videoCard.className = 'project-gallery-video-card';
+            videoCard.dataset.galleryIndex = index;
+
+            const video = document.createElement('video');
+            video.src = mediaPath;
+            video.preload = 'auto';
+            video.playsInline = true;
+            video.muted = true;
+            video.className = 'project-gallery-video';
+            video.addEventListener('loadeddata', () => {
+                if (video.readyState >= 2) {
+                    video.currentTime = 0.1;
+                    video.pause();
+                }
+            }, { once: true });
+
+            const playButton = document.createElement('button');
+            playButton.type = 'button';
+            playButton.className = 'project-video-play';
+            playButton.setAttribute('aria-label', 'Open and play project video');
+            playButton.innerHTML = '<span aria-hidden="true">&#9654;</span>';
+
+            videoCard.appendChild(video);
+            videoCard.appendChild(playButton);
+            track.appendChild(videoCard);
+
+            playButton.addEventListener('click', () => {
+                openImageModal(mediaItems, index);
+            });
+        } else {
+            const image = document.createElement('img');
+            image.src = mediaPath;
+            image.alt = `Project image ${index + 1}`;
+            image.dataset.galleryIndex = index;
+            image.draggable = false;
+            track.appendChild(image);
+            image.addEventListener('dragstart', event => {
+                event.preventDefault();
+            });
+        }
     });
 
-    counter.textContent = `${images.length} images`;
+    counter.textContent = `${mediaItems.length} items`;
 
     track.addEventListener('pointerdown', event => {
+        if (event.target.closest('.project-gallery-video-card')) {
+            return;
+        }
         isDragging = true;
         hasDragged = false;
+        pressedMedia = event.target.closest('img');
         startX = event.clientX;
         startScrollLeft = track.scrollLeft;
         track.classList.add('is-dragging');
@@ -288,18 +399,10 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
         const distance = event.clientX - startX;
         if (Math.abs(distance) > 5) {
             hasDragged = true;
-            suppressClick = true;
+            gallery.dataset.dragged = 'true';
         }
         track.scrollLeft = startScrollLeft - distance;
     });
-
-    track.addEventListener('click', event => {
-        if (hasDragged) {
-            event.preventDefault();
-            event.stopPropagation();
-            hasDragged = false;
-        }
-    }, true);
 
     const stopDragging = event => {
         if (!isDragging) {
@@ -312,12 +415,16 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
             track.releasePointerCapture(event.pointerId);
         }
         if (!hasDragged) {
-            suppressClick = false;
+            if (pressedMedia) {
+                openImageModal(mediaItems, Number(pressedMedia.dataset.galleryIndex));
+            }
         } else {
             setTimeout(() => {
-                suppressClick = false;
+                hasDragged = false;
+                delete gallery.dataset.dragged;
             }, 300);
         }
+        pressedMedia = null;
     };
 
     track.addEventListener('pointerup', stopDragging);
@@ -330,40 +437,57 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
 
 const imageModal = document.getElementById('image-modal');
 const imageModalContent = document.getElementById('image-modal-content');
-let modalImages = [];
+const videoModalContent = document.getElementById('video-modal-content');
+videoModalContent.setAttribute('controlslist', 'nodownload');
+let modalMedia = [];
 let modalIndex = 0;
 
-function openImageModal(images, index) {
-    modalImages = images;
+function showModalMedia() {
+    const mediaPath = modalMedia[modalIndex];
+    const isVideo = /\.(mp4|webm|ogg)$/i.test(mediaPath);
+
+    videoModalContent.pause();
+    videoModalContent.removeAttribute('src');
+    videoModalContent.load();
+
+    if (isVideo) {
+        imageModalContent.style.display = 'none';
+        videoModalContent.style.display = 'block';
+        videoModalContent.src = mediaPath;
+        videoModalContent.load();
+    } else {
+        videoModalContent.style.display = 'none';
+        imageModalContent.style.display = 'block';
+        imageModalContent.src = mediaPath;
+    }
+}
+
+function openImageModal(mediaItems, index) {
+    modalMedia = mediaItems;
     modalIndex = index;
-    imageModalContent.src = modalImages[modalIndex];
+    showModalMedia();
     imageModal.classList.add('is-open');
     imageModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('image-modal-open');
 }
 
 function closeImageModal() {
+    videoModalContent.pause();
+    videoModalContent.removeAttribute('src');
+    videoModalContent.load();
     imageModal.classList.remove('is-open');
     imageModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('image-modal-open');
 }
 
 document.querySelector('.image-modal-close').addEventListener('click', closeImageModal);
 document.querySelector('.modal-prev').addEventListener('click', () => {
-    modalIndex = (modalIndex - 1 + modalImages.length) % modalImages.length;
-    imageModalContent.src = modalImages[modalIndex];
+    modalIndex = (modalIndex - 1 + modalMedia.length) % modalMedia.length;
+    showModalMedia();
 });
 document.querySelector('.modal-next').addEventListener('click', () => {
-    modalIndex = (modalIndex + 1) % modalImages.length;
-    imageModalContent.src = modalImages[modalIndex];
-});
-imageModal.addEventListener('click', event => {
-    if (event.target === imageModal) {
-        closeImageModal();
-    }
-});
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        closeImageModal();
-    }
+    modalIndex = (modalIndex + 1) % modalMedia.length;
+    showModalMedia();
 });
 
 // ----------------------------- Section Slide ------------------------
@@ -582,7 +706,19 @@ function showSkillCategory(category, button) {
         content.classList.remove('active');
     });
 
+    document.querySelectorAll('.skill-category').forEach(categoryButton => {
+        categoryButton.classList.remove('active');
+        categoryButton.setAttribute('aria-pressed', 'false');
+    });
+
     document.getElementById(category).classList.add('active');
+    button.classList.add('active');
+    button.setAttribute('aria-pressed', 'true');
+
+    const mobileLabel = document.getElementById('skill-mobile-current');
+    if (mobileLabel) {
+        mobileLabel.textContent = button.dataset.tooltip || button.getAttribute('aria-label');
+    }
 
 }
 

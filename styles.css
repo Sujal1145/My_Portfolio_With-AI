@@ -310,6 +310,23 @@ body.aos-fallback [data-aos] {
 
 /* ----------------------------- Project Gallery ----------------------------- */
 
+#project-selector {
+    align-self: stretch;
+}
+
+.project-selector-list {
+    max-height: 40rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+}
+
+.project-summary {
+    margin: 0 0 0.5rem;
+    line-height: 1.5;
+}
+
 .project-gallery {
     position: relative;
     width: 100%;
@@ -347,6 +364,82 @@ body.aos-fallback [data-aos] {
     max-height: 100%;
     object-fit: contain;
     cursor: pointer;
+}
+
+.project-gallery-track .project-gallery-video-card {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: 100%;
+    background: #000;
+}
+
+.project-gallery-track .project-gallery-video {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    pointer-events: none;
+}
+
+.project-video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.project-video-play span {
+    margin-left: 4px;
+}
+
+.project-video-play:hover,
+.project-video-play:focus-visible {
+    background: rgba(0, 0, 0, 0.88);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.project-stack {
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    color: #374151;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.project-links a:hover {
+    background-color: #e5e7eb;
+    color: #111827;
 }
 
 .gallery-control {
@@ -404,10 +497,27 @@ body.aos-fallback [data-aos] {
     display: flex;
 }
 
+body.image-modal-open {
+    overflow: hidden;
+    cursor: default !important;
+}
+
+body.image-modal-open .image-modal,
+body.image-modal-open #image-modal-content {
+    cursor: default;
+}
+
 .image-modal img {
     max-width: min(90vw, 1100px);
     max-height: 85vh;
     object-fit: contain;
+}
+
+.image-modal video {
+    display: none;
+    max-width: min(90vw, 1100px);
+    max-height: 85vh;
+    background: #000;
 }
 
 .image-modal-close {
@@ -419,6 +529,12 @@ body.aos-fallback [data-aos] {
     color: #fff;
     font-size: 42px;
     cursor: pointer;
+}
+
+.image-modal-close:hover,
+.image-modal-close:focus-visible {
+    color: #d1d5db;
+    transform: scale(1.08);
 }
 
 .modal-prev {
@@ -442,7 +558,12 @@ body.aos-fallback [data-aos] {
 }
 
 .skill-category {
+    position: relative;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 10px 18px;
     border-radius: 4px;
     color: #4b5563;
@@ -453,16 +574,42 @@ body.aos-fallback [data-aos] {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.skill-category-icon {
+    display: none;
+    font-size: 18px;
+}
+
+.skill-mobile-current {
+    display: none;
+}
+
 /* Background appears only while hovering */
 .skill-category:hover {
     background-color: #e5e7eb;
     color: #111827;
 }
 
-/* No persistent background after clicking */
+/* Selected category */
 .skill-category.active {
     background-color: transparent;
-    color: #4b5563;
+    color: #111827;
+    font-weight: 700;
+}
+
+.skill-category.active::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #111827;
+}
+
+.skill-category.active:hover {
+    background-color: #e5e7eb;
+    color: #111827;
 }
 
 /* Category visibility */
@@ -500,6 +647,13 @@ body.aos-fallback [data-aos] {
     z-index: 1;
     font-size: 42px;
     transition: transform 0.5s ease;
+}
+
+img.skill-logo.vscode-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0);
 }
 
 /* Skill name */
