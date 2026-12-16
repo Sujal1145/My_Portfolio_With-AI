@@ -378,7 +378,7 @@ document.querySelectorAll('.project-gallery').forEach(gallery => {
     counter.textContent = `${mediaItems.length} items`;
 
     track.addEventListener('pointerdown', event => {
-        if (event.target.closest('.project-gallery-video-card')) {
+        if (event.target.closest('.project-video-play')) {
             return;
         }
         isDragging = true;
