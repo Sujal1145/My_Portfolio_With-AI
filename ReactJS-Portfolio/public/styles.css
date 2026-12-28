@@ -1,0 +1,729 @@
+* {
+    user-select: none;
+    cursor: none;
+    scroll-behavior: smooth;
+    /* max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box; */
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body p, span, a, form, ul li{
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+body h1, h2{
+    font-family: "Rozha One", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Keep content visible when the optional AOS library cannot load. */
+body.aos-fallback [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ------------------------------------- NavBar ------------------------------------ */
+
+/* Scroll Logo */
+.navbar {
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+}
+
+.navbar-visible {
+    opacity: 1;
+}
+
+.logo-slide {
+    transform: translateX(1500%);
+    transition: transform 0.9s, opacity 0.9s;
+    opacity: 0;
+}
+
+.logo-visible {
+    transform: translateX(45px);
+    opacity: 1;
+}
+
+/* normal navbar */
+.nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.nav-item:hover .nav-logo {
+    transform: translateX(-50px);
+}
+
+.nav-item:hover .nav-details {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nav-logo {
+    transition: all 0.5s ease-in-out;
+}
+
+.nav-details {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease-in-out;
+    position: absolute;
+    left: 10px;
+}
+
+/* --------------------------------- left side icons ---------------------------------- */
+.icon {
+    transition: transform 0.3s, font-size 0.3s;
+}
+
+.icon:hover {
+    transform: translateX(10px) scale(1.2);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    left: 150%;
+    /* Position the tooltip to the right */
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    background-color: white;
+    /* transition: width 0.2s, height 0.2s, transform 0s; */
+    z-index: 9999;
+}
+
+.sticky-circle {
+    position: fixed;
+    width: 0;
+    /* Start with 0 width */
+    height: 0;
+    /* Start with 0 height */
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    background-color: white;
+    z-index: 9998;
+    transition: width 2s ease, height 2s ease;
+    /* Smooth transition for growth */
+}
+
+.negative-effect {
+    filter: invert(1);
+}
+
+/* -----------------------------Right Side Nav items------------------------------- */
+
+.nav-rightSide {
+    transition: transform 0.3s, font-size 0.3s;
+}
+
+.nav-rightSide:hover {
+    transform: translateX(-10px) scale(1.2);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.fade-in-left,
+.fade-in-right {
+    opacity: 0;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.fade-in-left {
+    transform: translateX(-50px);
+}
+
+.fade-in-right {
+    transform: translateX(50px);
+}
+
+.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.hidden-left {
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.hidden-right {
+    opacity: 0;
+    transform: translateX(50px);
+}
+
+@keyframes fadeInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ------------------------------------- Home Section -------------------------------- */
+
+.slide-in-animation {
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideIn 2s forwards;
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.fade-up-animation {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Optional: Add a delay for the fade-up animation */
+.fade-up-animation:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.fade-up-animation:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* -------------------------------------- Journey section ---------------------------- */
+
+.timeline-item {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease-in-out;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item .icon {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-30px);
+    }
+
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+/* --------------------------------- Hero Slides --------------------------------- */
+
+.slides-container {
+    position: relative;
+}
+
+.slide {
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active {
+    display: block;
+}
+
+/* ----------------------------- Project Gallery ----------------------------- */
+
+#project-selector {
+    align-self: stretch;
+}
+
+.project-selector-list {
+    max-height: 40rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+}
+
+.project-summary {
+    margin: 0 0 0.5rem;
+    line-height: 1.5;
+}
+
+.project-gallery {
+    position: relative;
+    width: 100%;
+    height: 12rem;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.project-gallery-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.project-gallery-track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.project-gallery-track img {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.project-gallery-track .project-gallery-video-card {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: 100%;
+    background: #000;
+}
+
+.project-gallery-track .project-gallery-video {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    pointer-events: none;
+}
+
+.project-video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.project-video-play span {
+    margin-left: 4px;
+}
+
+.project-video-play:hover,
+.project-video-play:focus-visible {
+    background: rgba(0, 0, 0, 0.88);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.project-stack {
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    color: #374151;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.project-links a:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+.gallery-control {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.gallery-control:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+.gallery-counter {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 12px;
+}
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.image-modal.is-open {
+    display: flex;
+}
+
+body.image-modal-open {
+    overflow: hidden;
+    cursor: default !important;
+}
+
+body.image-modal-open .image-modal,
+body.image-modal-open #image-modal-content {
+    cursor: default;
+}
+
+.image-modal img {
+    max-width: min(90vw, 1100px);
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.image-modal video {
+    display: none;
+    max-width: min(90vw, 1100px);
+    max-height: 85vh;
+    background: #000;
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.image-modal-close:hover,
+.image-modal-close:focus-visible {
+    color: #d1d5db;
+    transform: scale(1.08);
+}
+
+.modal-prev {
+    left: 24px;
+}
+
+.modal-next {
+    right: 24px;
+}
+
+
+/* ---------------- Skills Section ---------------- */
+
+/* Category tabs - same hover style as Projects list */
+.skill-categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 15px;
+}
+
+.skill-category {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    color: #4b5563;
+    font-size: 16px;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.skill-category-icon {
+    display: none;
+    font-size: 18px;
+}
+
+.skill-mobile-current {
+    display: none;
+}
+
+/* Background appears only while hovering */
+.skill-category:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+/* Selected category */
+.skill-category.active {
+    background-color: transparent;
+    color: #111827;
+    font-weight: 700;
+}
+
+.skill-category.active::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #111827;
+}
+
+.skill-category.active:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+/* Category visibility */
+.skill-content {
+    display: none;
+    animation: skillFadeIn 0.4s ease;
+}
+
+.skill-content.active {
+    display: block;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px 30px;
+    padding: 40px 10px;
+}
+
+/* Individual skill item */
+.skill-content .skill-item {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+/* Skill icon */
+.skill-content .skill-logo {
+    position: relative;
+    z-index: 1;
+    font-size: 42px;
+    transition: transform 0.5s ease;
+}
+
+img.skill-logo.vscode-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0);
+}
+
+/* Skill name */
+.skill-content .skill-details {
+    position: absolute;
+    left: calc(50% + 15px);
+    top: 50%;
+    opacity: 0;
+    transform: translate(-10px, -50%);
+    transition: all 0.5s ease;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.skill-content .skill-details h3 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.skill-content .skill-item:hover .skill-logo {
+    transform: translateX(-40px);
+}
+
+.skill-content .skill-item:hover .skill-details {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+/* Fade animation when changing categories */
+@keyframes skillFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 10px;
+    }
+
+    .skill-content .skill-item {
+        height: 120px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .skill-content .skill-logo {
+        font-size: 35px;
+    }
+
+    .skill-content .skill-details {
+        position: static;
+        opacity: 1;
+        transform: none;
+    }
+
+    .skill-content .skill-details h3 {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .skill-content .skill-item:hover .skill-logo {
+        transform: translateY(-3px);
+    }
+}
