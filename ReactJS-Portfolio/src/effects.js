@@ -1,3 +1,7 @@
+import { useEffect, useLayoutEffect } from 'react';
+
+export const useBrowserLayoutEffect = import.meta.env.SSR ? useEffect : useLayoutEffect;
+
 export function syncProjectSelectorHeight() {
     const selectorList = document.getElementById('project-selector-list');
     const projectContent = document.getElementById('project-content');

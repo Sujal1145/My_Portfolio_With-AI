@@ -1,17 +1,17 @@
 import React from 'react';
 import { Gallery, MediaViewer } from './Gallery';
-import { syncProjectSelectorHeight } from './effects';
+import { syncProjectSelectorHeight, useBrowserLayoutEffect } from './effects';
 
 export default function Projects() {
     const [selected, setSelected] = React.useState('project3');
     const [viewer, setViewer] = React.useState(null);
-    React.useLayoutEffect(syncProjectSelectorHeight, [selected]);
+    useBrowserLayoutEffect(syncProjectSelectorHeight, [selected]);
     return (
         <>
             <section className="bg-white p-[150px]  mx-auto p-12" id="projects">
                 <div className="container mx-auto px-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom"
                     data-aos-delay="300" data-aos-duration="600" data-aos-offset="300">
-                    <h1 className="text-3xl font-bold text-center mb-8"><span className="headings">True Efforts</span></h1>
+                    <h2 className="text-3xl font-bold text-center mb-8"><span className="headings">True Efforts</span></h2>
                     <div className="flex flex-col md:flex-row py-[10px]">
                         <div id="project-selector" className="w-full md:w-[300px] bg-white p-4 mb-4 md:mb-0">
                             <ul id="project-selector-list" className="project-selector-list">

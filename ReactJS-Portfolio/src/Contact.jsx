@@ -40,7 +40,7 @@ export default function Contact() {
         <section className="mx-auto" id="contact">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-[200px]">
                 <div className="flex flex-col justify-center" data-aos="fade-right" data-aos-duration="2000">
-                    <h1 className="text-4xl font-bold text-black mb-4"><span className="headings">Let's Talk!</span></h1>
+                    <h2 className="text-4xl font-bold text-black mb-4"><span className="headings">Let's Talk!</span></h2>
                     <p className="text-lg text-gray-400 mb-6">
                         I'm here for a good conversation or to answer any questions you might have. Let's talk!
                     </p>

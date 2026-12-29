@@ -15,7 +15,7 @@
         /* Hide the image on smaller screens */
     }
 
-    #contact h1.text-4xl {
+    #contact h2.text-4xl {
         font-size: 2rem !important;
         /* Reduce heading size */
     }
@@ -62,7 +62,7 @@
         /* Further reduce padding for very small screens */
     }
 
-    #contact h1.text-4xl {
+    #contact h2.text-4xl {
         font-size: 1.5rem !important;
         /* Further reduce heading size */
     }

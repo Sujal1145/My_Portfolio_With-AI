@@ -1,4 +1,5 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useBrowserLayoutEffect } from './effects';
 
 const isVideo = path => /\.(mp4|webm|ogg)$/i.test(path);
 
@@ -65,7 +66,7 @@ export function MediaViewer({ viewer, setViewer }) {
     const path = viewer?.items[viewer.index];
     const video = isVideo(path);
     const open = Boolean(viewer);
-    useLayoutEffect(() => {
+    useBrowserLayoutEffect(() => {
         document.body.classList.toggle('image-modal-open', open);
         return () => document.body.classList.remove('image-modal-open');
     }, [open]);

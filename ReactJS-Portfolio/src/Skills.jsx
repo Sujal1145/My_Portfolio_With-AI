@@ -12,9 +12,9 @@ export default function Skills() {
     const [category, setCategory] = React.useState('languages');
     return (
         <section className="max-w-5xl py-[120px] mx-auto px-6" id="skills">
-            <h1 className="text-3xl font-bold mb-10 text-center">
+            <h2 className="text-3xl font-bold mb-10 text-center">
                 <span className="headings">Coding Expertise</span>
-            </h1>
+            </h2>
             <div className="skill-categories">
                 <button className={category === "languages" ? "skill-category active" : "skill-category"} type="button" aria-label="Languages" aria-pressed={category === "languages"}
                     onClick={() => setCategory("languages")}>

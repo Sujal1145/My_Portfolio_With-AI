@@ -1,27 +1,10 @@
-import React, { useLayoutEffect } from 'react';
-import { createRoot } from 'react-dom/client';
-import { initializeEffects } from './effects';
-import Navigation from './Navigation';
-import Hero from './Hero';
-import About from './About';
-import Journey from './Journey';
-import Skills from './Skills';
-import Projects from './Projects';
-import Contact from './Contact';
+import React from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import Portfolio from './Portfolio';
 
-function Portfolio() {
-    useLayoutEffect(initializeEffects, []);
-    return (
-        <>
-            <Navigation />
-            <Hero />
-            <About />
-            <Journey />
-            <Skills />
-            <Projects />
-            <Contact />
-        </>
-    );
+const root = document.getElementById('root');
+if (root.firstElementChild) {
+    hydrateRoot(root, <Portfolio />);
+} else {
+    createRoot(root).render(<Portfolio />);
 }
-
-createRoot(document.getElementById('root')).render(<Portfolio />);

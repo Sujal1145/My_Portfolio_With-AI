@@ -4,8 +4,8 @@ export default function Journey() {
     return (
         <section className="bg-white mx-auto px-[300px] py-[100px]" id="Journey">
             <div className="container mx-auto">
-                <h1 className="text-5xl font-extrabold text-center mb-12 text-gray-800"><span className="headings">Steps into
-                        Tech</span></h1>
+                <h2 className="text-5xl font-extrabold text-center mb-12 text-gray-800"><span className="headings">Steps into
+                        Tech</span></h2>
                 <div className="relative">
                     <div
                         className="border-l-4 border-dotted border-gray-400 absolute h-full left-1/2 transform -translate-x-1/2">

@@ -4,7 +4,7 @@ export default function About() {
     return (
         <section className="container mx-auto py-[200px] px-[100px] flex flex-col md:flex-row items-center" id="about">
             <div className="w-full md:w-1/2 p-6" data-aos="fade-right" data-aos-duration="2000">
-                <h1 className="text-4xl font-bold text-gray-800 mb-4"><span className="headings">Know Me!!</span></h1>
+                <h2 className="text-4xl font-bold text-gray-800 mb-4"><span className="headings">Know Me!!</span></h2>
                 <p className="text-lg text-gray-700 mb-4">
                     Hi, I'm Sujal Jaiswar, a Java Backend Developer with 2+ years of professional experience building
                     Spring Boot applications, REST APIs, and secure enterprise workflows. I specialize in developing
@@ -19,7 +19,7 @@ export default function About() {
                 </p>
             </div>
             <div className="w-full md:w-1/2 p-1 flex justify-center" data-aos="fade-left" data-aos-duration="2000">
-                <img height="400" src="images/file.png" width="400" className="images ME" />
+                <img height="400" src="images/file.png" alt="Sujal Jaiswar at the Gateway of India" width="400" className="images ME" />
             </div>
         </section>
     );

@@ -53,11 +53,11 @@ export default function Hero() {
                 </div>
                 <div className={slide === 1 ? "slide active" : "slide"}>
                     <div className="container mx-auto px-4 text-center">
-                        <h1 className="text-4xl font-bold mb-4 py-2 slide-in-animation">
+                        <h2 className="text-4xl font-bold mb-4 py-2 slide-in-animation">
                             <span className="headings">
                                 Turning Ideas Into Powerful Software Solutions
                             </span>
-                        </h1>
+                        </h2>
                         <h2 className="text-xl font-semibold mb-4 fade-up-animation">
                             Java | Spring Boot | REST APIs | Database Management
                         </h2>
@@ -72,11 +72,11 @@ export default function Hero() {
                 </div>
                 <div className={slide === 2 ? "slide active" : "slide"}>
                     <div className="container mx-auto px-4 text-center">
-                        <h1 className="text-4xl font-bold mb-4 py-2 slide-in-animation">
+                        <h2 className="text-4xl font-bold mb-4 py-2 slide-in-animation">
                             <span className="headings">
                                 Building Software That Makes a Difference
                             </span>
-                        </h1>
+                        </h2>
                         <h2 className="text-xl font-semibold mb-4 fade-up-animation">
                             Problem Solver | Backend Engineer | Automation Enthusiast
                         </h2>
