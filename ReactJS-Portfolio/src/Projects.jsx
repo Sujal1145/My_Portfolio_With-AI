@@ -153,7 +153,7 @@ export default function Projects() {
                                     SunPKCS11, Maven</p>
                             </div>
                             <div id="project10" className={selected === 'project10' ? 'project-details' : 'project-details hidden'}>
-                                <Gallery paths="images/Projects/BSR-Report-Generator/Img1.png|images/Projects/BSR-Report-Generator/Img2.png|images/Projects/BSR-Report-Generator/Img3.png|images/Projects/BSR-Report-Generator/Img4.png|images/Projects/BSR-Report-Generator/Img5.png|images/Projects/BSR-Report-Generator/Img6.png|images/Projects/BSR-Report-Generator/Img7.png|images/Projects/BSR-Report-Generator/Vdo.mp4" onOpen={setViewer} />
+                                <Gallery paths="images/Projects/BSR-Report-Generator/Vdo.mp4|images/Projects/BSR-Report-Generator/Img1.png|images/Projects/BSR-Report-Generator/Img2.png|images/Projects/BSR-Report-Generator/Img3.png|images/Projects/BSR-Report-Generator/Img4.png|images/Projects/BSR-Report-Generator/Img5.png|images/Projects/BSR-Report-Generator/Img6.png|images/Projects/BSR-Report-Generator/Img7.png" onOpen={setViewer} />
                                 <h2 className="text-xl font-semibold mb-2">
                                     RBI BSR-2 Report Generator
                                 </h2>
@@ -177,7 +177,7 @@ export default function Projects() {
                                 </p>
                             </div>
                             <div id="project11" className={selected === 'project11' ? 'project-details' : 'project-details hidden'}>
-                                <Gallery paths="images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170910.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170927.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170939.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170948.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171000.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171009.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171028.png|images/Projects/TCS-on-LRS/TCS-on-LRS.mp4" onOpen={setViewer} />
+                                <Gallery paths="images/Projects/TCS-on-LRS/TCS-on-LRS.mp4|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170910.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170927.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170939.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 170948.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171000.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171009.png|images/Projects/TCS-on-LRS/Screenshot 2026-11-24 171028.png" onOpen={setViewer} />
                                 <h2 className="text-xl font-semibold mb-2">
                                     TCS-on-LRS Report Generator
                                 </h2>
