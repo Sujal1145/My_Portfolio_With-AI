@@ -39,7 +39,7 @@ export default function Navigation() {
                 <a className="Left-NAV" href="https://www.linkedin.com/in/sujal-jaiswar-b315a5231/"><i
                         className="fab fa-linkedin"></i></a>
                 <a className="Left-NAV" href="https://x.com/Sujal_jee_11"><i className="fa-brands fa-x-twitter "></i></a>
-                <a className="Left-NAV" href="Sujal's_CV.pdf"><i className="fas fa-file-alt"></i></a>
+                <a className="Left-NAV" href="Sujal_Jaiswar_Java_Developer_2YOE.pdf"><i className="fas fa-file-alt"></i></a>
                 <a className="Left-NAV" href="mailto:jaiswarsujal575@gmail.com"><i className="fas fa-envelope"></i></a>
                 <a id="mode-toggle-mobile" className="Left-NAV Dark-mode"><i id="mode-icon-mobile" className="fa-solid fa-moon"></i></a>
             </div>
@@ -88,7 +88,7 @@ export default function Navigation() {
                     <span className="tooltiptext">Twitter</span>
                 </div>
                 <div className="tooltip" data-aos="fade-right" data-aos-delay="2000" data-aos-duration="1000">
-                    <a href="Sujal's_CV.pdf" target="_blank"
+                    <a href="Sujal_Jaiswar_Java_Developer_2YOE.pdf" target="_blank"
                         className="icon text-gray-700 hover:text-gray-900 relative z-10 bg-transparent pr-2 text-[20px] Left-NAV">
                         <i className="fas fa-file-alt"></i>
                     </a>
